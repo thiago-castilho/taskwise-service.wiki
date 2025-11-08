@@ -120,27 +120,3 @@ Este épico contempla todas as funcionalidades de visualização e análise de d
 | US47 | Como usuário autenticado, eu quero ver a quantidade de tarefas agrupadas por status (Backlog, Em Andamento, Bloqueada, Concluída) na sprint para ter uma visão clara da distribuição do trabalho. | Alta |
 | US48 | Como usuário autenticado, eu quero ver uma lista de todas as tarefas bloqueadas da sprint com motivo, responsável e tempo de bloqueio para identificar e resolver impedimentos rapidamente. | Alta |
 | US49 | Como usuário autenticado, eu quero ver um resumo de todas as tarefas que ainda não foram vinculadas a nenhuma sprint para identificar trabalho que precisa ser planejado. | Alta |
-
----
-
-## Resumo de Priorização
-
-### Prioridade Alta - 40 User Stories
-Funcionalidades críticas que formam o núcleo do sistema, incluindo autenticação, CRUD de tarefas e sprints, cálculos automáticos, validações e dashboard básico.
-
-### Prioridade Média - 2 User Stories
-Funcionalidades importantes que melhoram a experiência do usuário, como exclusão de tarefas e listagem de usuários disponíveis.
-
-### Prioridade Baixa - 0 User Stories
-Nenhuma funcionalidade foi classificada como baixa prioridade neste MVP.
-
----
-
-## Observações
-
-- As user stories estão organizadas por épico para facilitar o planejamento de sprints
-- Cada user story pode ser desdobrada em tarefas técnicas durante o planejamento da sprint
-- As dependências entre user stories devem ser consideradas no planejamento (ex: US07 depende de US01)
-- User stories de validação e cálculos automáticos geralmente são implementadas junto com as funcionalidades principais
-- O épico de Dashboard pode ser desenvolvido após os épicos de Tarefas e Sprints estarem mais maduros
-
