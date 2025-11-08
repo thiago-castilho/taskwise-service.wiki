@@ -63,3 +63,9 @@
 | RF38 | Listagem de Tarefas Bloqueadas | O sistema deve listar todas as tarefas bloqueadas de uma sprint no dashboard, mostrando título, motivo do bloqueio, responsável pelo acompanhamento e há quantos dias úteis a tarefa está bloqueada. | Alta |
 | RF39 | Listagem de Tarefas sem Sprint | O sistema deve incluir no dashboard um resumo com o total e a lista de todas as tarefas que ainda não foram vinculadas a nenhuma sprint, mostrando título, status atual e há quantos dias úteis a tarefa foi criada. | Alta |
 | RF40 | Contagem de Tarefas por Status | O sistema deve contar e apresentar a quantidade de tarefas da sprint agrupadas por status (Backlog, Em Andamento, Bloqueada, Concluída). A contagem deve considerar apenas as tarefas que realmente pertencem à sprint. | Alta |
+
+---
+# Requisitos Não-Funcionais
+Os requisitos não funcionais definem as características de qualidade, desempenho, segurança e usabilidade do TaskWise Service. Estes requisitos não descrevem funcionalidades específicas, mas sim como o sistema deve se comportar em termos de segurança, performance, confiabilidade, manutenibilidade e experiência do usuário.
+
+Estes requisitos garantem que o sistema seja seguro, eficiente, fácil de usar e manter, proporcionando uma experiência adequada tanto para desenvolvedores que integram com a API quanto para usuários finais que utilizam o sistema.
