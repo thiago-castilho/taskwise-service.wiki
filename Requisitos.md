@@ -69,3 +69,58 @@
 Os requisitos não funcionais definem as características de qualidade, desempenho, segurança e usabilidade do TaskWise Service. Estes requisitos não descrevem funcionalidades específicas, mas sim como o sistema deve se comportar em termos de segurança, performance, confiabilidade, manutenibilidade e experiência do usuário.
 
 Estes requisitos garantem que o sistema seja seguro, eficiente, fácil de usar e manter, proporcionando uma experiência adequada tanto para desenvolvedores que integram com a API quanto para usuários finais que utilizam o sistema.
+
+### Segurança
+
+| ID | Requisito Não-Funcional | Descrição | Prioridade |
+|----|--------------------------|-----------|------------|
+| RNF01 | Autenticação por Token | O sistema deve exigir autenticação através de token de acesso para todas as operações, exceto login e cadastro de usuários. O token deve ser enviado no cabeçalho da requisição e ter validade de 12 horas. | Alta |
+| RNF02 | Proteção de Senhas | O sistema deve armazenar senhas de usuários de forma criptografada, utilizando algoritmo de hash seguro. As senhas nunca devem ser retornadas em respostas da API, mesmo de forma criptografada. | Alta |
+| RNF03 | Controle de Acesso por Perfil | O sistema deve implementar controle de acesso baseado em perfis de usuário, garantindo que apenas usuários Admin possam acessar funcionalidades administrativas. Tentativas de acesso não autorizado devem retornar mensagem clara de proibição. | Alta |
+| RNF04 | Validação de Token | O sistema deve validar a autenticidade e validade do token em cada requisição. Tokens inválidos, expirados ou ausentes devem resultar em resposta de não autorizado, impedindo acesso não autenticado. | Alta |
+
+### Performance
+
+| ID | Requisito Não-Funcional | Descrição | Prioridade |
+|----|--------------------------|-----------|------------|
+| RNF05 | Paginação de Resultados | O sistema deve implementar paginação em listagens para evitar sobrecarga. A paginação padrão deve ser de 20 itens por página, com limite máximo de 100 itens por página. As respostas devem incluir informações sobre total de itens e número de páginas disponíveis. | Média |
+| RNF06 | Limite de Tamanho de Página | O sistema deve limitar o número máximo de itens retornados por página para evitar sobrecarga de memória e tempo de resposta. Requisições que excedam o limite devem ser ajustadas automaticamente para o valor máximo permitido. | Média |
+
+### Usabilidade
+
+| ID | Requisito Não-Funcional | Descrição | Prioridade |
+|----|--------------------------|-----------|------------|
+| RNF07 | Formatação de Datas e Horas | O sistema deve formatar automaticamente todas as datas e horas nas respostas da API de acordo com o fuso horário do usuário. O formato padrão deve ser "DD-MM-YYYY HH:mm". O sistema deve detectar automaticamente o fuso horário através do cabeçalho da requisição ou parâmetro de consulta, com fallback para detecção baseada no idioma do navegador. | Média |
+| RNF08 | Mensagens de Erro Claras | O sistema deve retornar mensagens de erro claras e descritivas, informando ao usuário o que ocorreu e, quando aplicável, qual campo está incorreto. As mensagens devem ser em português e orientar o usuário sobre como corrigir o problema. | Alta |
+| RNF09 | Documentação da API | O sistema deve fornecer documentação completa e interativa da API através de interface Swagger, permitindo que desenvolvedores visualizem todos os endpoints disponíveis, seus parâmetros, formatos de requisição e resposta, além de testar as funcionalidades diretamente na interface. | Média |
+| RNF10 | Formato Padronizado de Erros | O sistema deve retornar erros em formato padronizado, sempre como um array de objetos contendo código do erro, campo relacionado (quando aplicável) e mensagem descritiva. Isso facilita o tratamento de erros pelos sistemas clientes. | Alta |
+
+### Confiabilidade
+
+| ID | Requisito Não-Funcional | Descrição | Prioridade |
+|----|--------------------------|-----------|------------|
+| RNF11 | Tratamento de Erros | O sistema deve tratar adequadamente todos os erros, garantindo que nenhuma informação sensível seja exposta em mensagens de erro. Erros internos não devem expor detalhes técnicos ao usuário final, mas devem ser registrados para análise. | Alta |
+| RNF12 | Validação de Dados de Entrada | O sistema deve validar todos os dados de entrada antes de processá-los, garantindo que valores obrigatórios estejam presentes, tipos de dados estejam corretos e regras de negócio sejam respeitadas. Validações devem ocorrer antes de qualquer processamento. | Alta |
+| RNF13 | Rastreabilidade de Requisições | O sistema deve incluir um identificador único em todas as respostas, permitindo rastrear requisições específicas para fins de depuração e suporte. O identificador deve ser retornado no cabeçalho da resposta e pode ser fornecido pelo cliente ou gerado automaticamente pelo sistema. | Baixa |
+| RNF14 | Consistência de Dados | O sistema deve garantir a consistência dos dados, especialmente em operações que envolvem múltiplas entidades relacionadas (como sprints e tarefas). Alterações devem ser atômicas ou garantir sincronização adequada entre entidades relacionadas. | Alta |
+
+### Manutenibilidade
+
+| ID | Requisito Não-Funcional | Descrição | Prioridade |
+|----|--------------------------|-----------|------------|
+| RNF15 | Estrutura Modular | O sistema deve ser organizado em módulos bem definidos, separando responsabilidades entre camadas de rotas, controladores, serviços e repositórios. Isso facilita manutenção, testes e evolução do sistema. | Média |
+| RNF16 | Configuração por Variáveis de Ambiente | O sistema deve permitir configuração através de variáveis de ambiente, como porta do servidor e chave secreta para tokens, permitindo diferentes configurações para desenvolvimento, teste e produção sem alterar código. | Média |
+
+### Portabilidade
+
+| ID | Requisito Não-Funcional | Descrição | Prioridade |
+|----|--------------------------|-----------|------------|
+| RNF17 | Compatibilidade com Node.js | O sistema deve ser compatível com Node.js versão 18 ou superior, garantindo acesso a recursos modernos da plataforma e segurança através de atualizações suportadas. | Alta |
+| RNF18 | Formato de Dados Padrão | O sistema deve utilizar formatos de dados padrão da indústria (JSON para requisições e respostas, ISO 8601 para datas internas), garantindo compatibilidade com diferentes sistemas e ferramentas. | Média |
+
+### Escalabilidade
+
+| ID | Requisito Não-Funcional | Descrição | Prioridade |
+|----|--------------------------|-----------|------------|
+| RNF19 | Armazenamento em Memória | O sistema utiliza armazenamento em memória para dados, adequado para MVP e desenvolvimento. O sistema deve ser projetado de forma que a migração para banco de dados persistente seja facilitada pela separação de camadas. | Baixa |
+
